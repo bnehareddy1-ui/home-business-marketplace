@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Shop from women-run home businesses</h1>
+<form method="get" class="search">
+  <input name="q" value="{{ q }}" placeholder="Search pickles, sarees, candles...">
+  <button>Search</button>
+</form>
+
+{% if products %}
+<div class="grid">
+  {% for p in products %}
+  <div class="card">
+    <h3>{{ p.name }}</h3>
+    <p class="muted">{{ p.category or 'General' }} · by {{ p.seller_name }}{% if p.city %}, {{ p.city }}{% endif %}</p>
+    <p>{{ p.description }}</p>
+    <p class="price">₹{{ '%.2f'|format(p.price) }}</p>
+    {% if session.role == 'buyer' %}
+    <form method="post" action="{{ url_for('place_order', product_id=p.id) }}" class="inline">
+      <input type="number" name="quantity" value="1" min="1">
+      <button>Order</button>
+    </form>
+    {% elif not session.user_id %}
+    <p class="muted"><a href="{{ url_for('login') }}">Log in</a> as a buyer to order.</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">No products yet.</p>
+{% endif %}
+{% endblock %}

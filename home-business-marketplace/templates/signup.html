@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+<form method="post" class="form">
+  <label>Name <input name="name" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Password <input type="password" name="password" required></label>
+  <label>City <input name="city"></label>
+  <label>I want to
+    <select name="role">
+      <option value="seller">Sell my products</option>
+      <option value="buyer">Buy products</option>
+    </select>
+  </label>
+  <button>Sign up</button>
+</form>
+{% endblock %}

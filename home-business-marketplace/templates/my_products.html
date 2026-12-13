@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My products{% endblock %}
+{% block content %}
+<h1>My products</h1>
+{% if products %}
+<table>
+  <tr><th>Name</th><th>Category</th><th>Price</th></tr>
+  {% for p in products %}
+  <tr><td>{{ p.name }}</td><td>{{ p.category or '-' }}</td><td>₹{{ '%.2f'|format(p.price) }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">You haven't added anything yet. <a href="{{ url_for('add_product') }}">Add your first product</a>.</p>
+{% endif %}
+{% endblock %}
